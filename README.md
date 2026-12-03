@@ -1,181 +1,156 @@
 # 💰 ÖDEME MERKEZİ
 ### Kişisel Finans ve Hatırlatma Sistemi
 
-Kendi bilgisayarınızda, **internet bağlantısı olmadan** çalışan; kredi kartları,
-faturalar, vergiler ve rutin ödemelerinizi tek merkezden takip eden, yaklaşan
-ödemeleri hatırlatan, verilerinizi yalnızca sizin bilgisayarınızda saklayan
-tamamen çevrimdışı bir uygulamadır.
+Kendi bilgisayarınızda, **internet bağlantısı olmadan** çalışan; kredi kartları, faturalar, vergiler ve rutin ödemelerinizi tek merkezden takip eden, yaklaşan ödemeleri hatırlatan, verilerinizi yalnızca sizin bilgisayarınızda saklayan tamamen çevrimdışı bir uygulamadır.
 
-- Teknoloji: HTML5 + CSS3 + Vanilla JavaScript (harici kütüphane YOKTUR, CDN kullanılmaz)
-- Veri: tarayıcının IndexedDB veritabanı (ayarlar LocalStorage'da)
-- Platform: Windows 10/11, Chrome veya Edge (güncel sürüm önerilir)
+- **Teknoloji:** HTML5 + CSS3 + Vanilla JavaScript (harici kütüphane YOKTUR, CDN kullanılmaz)
+- **Veri:** Tarayıcının IndexedDB veritabanı (ayarlar LocalStorage'da)
+- **Platform:** Windows 10/11, Chrome/Edge/Firefox (güncel sürüm)
+- **Güvenlik:** Tek yönetici girişi (config.js ile şifre hash'i yerel kalır)
+
+---
+
+## 🔐 Giriş Sistemi
+
+Uygulama **tek yönetici** için tasarlanmıştır. İlk açılışta giriş ekranı gelir:
+
+| Bilgi | Değer |
+|-------|-------|
+| Kullanıcı adı | `admin` |
+| Şifre | `config.js` içinde hash olarak saklanır |
+
+**Şifre değiştirmek için:**
+```bash
+# Tarayıcı konsolunda (F12):
+hashPassword('YeniGüçlüŞifre123!')
+# Çıktıyı assets/js/config.js dosyasının adminPasswordHash alanına yazın
+```
+
+> `config.js` ve `Bilgi.txt` `.gitignore` ile gizlidir — **GitHub'a yüklenmez**.
 
 ---
 
 ## 1. Nasıl Açılır?
 
-**Yöntem A — Çift tıkla (en basit):**
-`index.html` dosyasına çift tıklayın veya `start.bat` dosyasını çalıştırıp
-`[1] Uygulamayı aç` seçin. Sayfa varsayılan tarayıcınızda açılır.
+### Yerel Bilgisayarda (3 Yöntem)
 
-**Yöntem B — Yerel sunucu modu (önerilir):**
-`start.bat` → `[2] Yerel sunucu modunda aç`.
-`http://localhost:8765` adresinde açılır; ayrıca:
-- Her değişiklikten sonra `exports/otomatik-yedek.json` dosyasına **otomatik ayna yedek** yazılır.
-- Uygulamayı kapatırken tarayıcı sekmeyi kapatsanız bile son durum diske yazılır.
+| Yöntem | Komut | Avantaj |
+|--------|-------|---------|
+| **Çift tık** | `index.html` / `start.bat → [1]` | En basit, file:// modu |
+| **Yerel Sunucu (Önerilen)** | `start.bat → [2]` | `http://localhost:8765`, otomatik yedek, tam bildirim |
+| **Node.js sunucu** | `npx serve` / `python -m http.server 8765` | Hafif alternatif |
 
-> Uygulama her iki yöntemde de tam işlevseldir. Yalnızca `file://` modunda
-> tarayıcı bazı gelişmiş bildirim türlerini kısıtlayabilir; uygulama içi
-> uyarılar her iki modda da çalışır.
+**Yerel sunucu modu önerilir:** Her değişiklikte `exports/otomatik-yedek.json` güncellenir, Windows bildirimleri tam çalışır.
 
-## 2. İlk Açılış — Kurulum Sihirbazı
+---
 
-İlk açılışta 3 adımlı sihirbaz gelir: para birimi (₺), tarih biçimi, tema,
-hatırlatma tercihleri ("kaç gün önce" gün sayıları) ve yedekleme bilgisi.
-Bu ayarlar daha sonra **Bildirimler** ve **Yedekleme ve Ayarlar** sayfalarından
-değiştirilebilir. Uygulama örnek veriyle dolu DEĞİLDİR; tüm kayıtları siz
-oluşturursunuz.
+## 2. Online Yayınlama (GitHub Pages / Vercel / Netlify)
 
-## 3. Nasıl Ödeme Eklenir?
+Repo public olduğu için her yerden erişilebilir hale getirebilirsiniz:
 
-Üstteki büyük **＋ Yeni Ödeme Ekle** butonu veya sol menüden:
+### GitHub Pages (Ücretsiz, Kalıcı)
+1. Settings → Pages → Source: **Deploy from branch** → **main** / **/(root)** → Save
+2. 2-5 dk sonra: `https://kullanici.github.io/ode-merkezi/`
+3. **Önemli:** `config.js` **yüklenmez** — yeni cihazda `config.example.js` → `config.js` kopyalayıp kendi hash'inizi yazın
 
-| Modül | İçerik |
-|---|---|
-| 💳 Kredi Kartlarım | Kart adı, banka, son 4 hane (isteğe bağlı), limit, ekstre kesim günü, son ödeme günü, dönem borcu, asgari ödeme. Kart detayında tüm ekstre dönemleri, ödenen/kalan, kısmi ödeme. |
-| 🧾 Faturalarım | Elektrik, su, doğalgaz, internet, telefon, kira, aidat, dijital platform… Hazır kategoriler. Tutar sabit olmak zorunda değildir; her ay güncellenebilir. "Her ay tekrarlasın" işaretlenirse gelecek ayların örnekleri otomatik üretilir. |
-| 🏛️ Vergi ve Resmi | Gelir vergisi, KDV, MTV, emlak, çevre temizlik, damga, trafik cezası. **Taksit Asistanı** ile MTV gibi taksitler (örn. Ocak/Temmuz) tek adımda, kuruş farkı son taksite eklenecek şekilde bağımsız kayıtlara bölünür. Tarih/tutarları resmi takvimden değil, SİZ girersiniz. |
-| 🔄 Rutin Ödemeler | Netflix, Spotify, aidat, sigorta… Her gün / hafta / 15 gün / ay / 2-3-6 ay / yıl / özel n-günde-bir. Başlangıç ve bitiş tarihi; tekrar istediğiniz an kapatılabilir. |
+### Vercel (30 saniye, Önerilen)
+```bash
+cd ode-merkezi
+npx vercel
+# 3x Enter → https://xxx.vercel.app (anında çalışır, .gitignore sayar)
+```
 
-Her kayıtta: **Ödeme Yap / Kısmi Ödeme**, ödeme tarihi + yöntemi (banka kartı,
-kredi kartı, havale, nakit, otomatik) + açıklama, **dekont/belge iliştirme**,
-ödeme geçmişi (tarih/tutar düzeltme dahil), kaydı düzenleme ve iptal.
-Silme ve geri yükleme işlemleri **her zaman onay ister**.
+### Netlify Drop (Kayıt yok, Sürükle-bırak)
+1. https://app.netlify.com/drop
+2. `ode-merkezi` klasörünü sürükle → anında URL
+3. ⚠️ **Önce** `config.js` ve `Bilgi.txt`yi klasörden çıkarın, sonra sürükleyin
 
-### Kredi kartı dönem mantığı
-- Ekstre kesim gününe göre dönemler otomatik oluşturulur (ayın 29-30-31'i ve
-  Şubat kırpılması dahil doğru hesaplanır).
-- Örneğin ekstre 25.000 ₺, asgari 5.000 ₺: 10.000 ₺ öderseniz kalan 15.000 ₺
-  doğru hesaplanır; dönem "Kısmi Ödeme" görünür, tam kapanınca "Ödendi".
-- Yeni dönem açılırken önceki dönemin borcu ve ödeme geçmişi **asla silinmez**;
-  önceki dönem açık kaldıkça borcu "Toplam Borç" içinde görünmeye devam eder.
-- Kalan borçtan büyük ödeme yaparsanız tutar kalan kadar işlenir (para batmaz).
+---
 
-## 4. Hatırlatmalar Nasıl Çalışır?
+## 3. İlk Açılış — Kurulum Sihirbazı
 
-Son ödeme tarihi 15 Aralık olan bir ödeme için varsayılan ayarla:
-**8 Aralık** "7 gün kaldı" · **12 Aralık** "3 gün kaldı" · **14 Aralık**
-"yarın son gün" · **15 Aralık** "BUGÜN son ödeme günü" · ödenmezse
-**16 ve 18 Aralık**'ta gecikme uyarısı. Gün sayıları kayıt bazında veya
-global olarak değiştirilebilir. Ödenen kayıtlar için hatırlatma üretilmez;
-aynı uyarı aynı gün iki kez gelmez; tüm bildirimler **Bildirimler**
-sayfasında arşivlenir.
+Giriş yaptıktan sonra 3 adımlı sihirbaz: para birimi (₺), tarih biçimi, tema, hatırlatma tercihleri. Ayarlar **Bildirimler** ve **Yedekleme ve Ayarlar** sayfalarından değiştirilebilir.
 
-Uygulama açıkken her 60 saniyede bir otomatik kontrol yapılır; uyarılar köşede
-belirir, isterseniz tarayıcı bildirimi izni verebilirsiniz.
+---
 
-**Önemli (dürüst sınırlama):** Sıradan bir HTML/JS sayfası, tarayıcı KAPALIYKEN
-bildirim gönderemez. Bu proje bu sorunu Windows tarafında çözer:
-1. `exports/otomatik-yedek.json` (sunucu modu) veya aldığınız JSON yedekleri
-   veri kaynağıdır.
-2. `start.bat → [4]` (veya `helper\kayitli-gorev-kur.ps1`) ile Windows'a
-   **"OdemeMerkezi-Hatirlatma"** görevini kurun: her oturum açılışında ve her
-   sabah 09:00'da `helper\gunluk-hatirlatim.py` çalışır; gecikmiş + bugünkü +
-   7 gün içindeki ödemelerinizi **Windows bildirim balonu** olarak gösterir ve
-   `helper\hatirlatim-log.txt` dosyasına yazar. Kaldırmak için
-   `helper\kayitli-gorev-kaldir.ps1`.
+## 4. Ödeme Modülleri
 
-## 5. Veriler Nerede Saklanır?
+| Modül | Açıklama |
+|-------|----------|
+| 💳 **Kredi Kartlarım** | Kart, banka, limit, ekstre/son ödeme günü, dönem borcu, asgari ödeme. Dönem mantığı otomatik (ay kırpma dahil). Kısmi ödeme, dekont ekleme, geçmiş. |
+| 🧾 **Faturalarım** | Elektrik, su, internet, kira, aidat... Hazır kategoriler. "Her ay tekrarlasın" → gelecek aylar otomatik üretilir. |
+| 🏛️ **Vergi ve Resmi** | Gelir vergisi, KDV, MTV, emlak, cezalar. **Taksit Asistanı** ile taksitleri (Ocak/Temmuz) tek adımda böler. |
+| 🔄 **Rutin Ödemeler** | Abonelikler, sigorta, aidat... Gün/hafta/ay/yıl/özel aralık. Başlangıç-bitiş tarihi, dilediğinizde kapatma. |
 
-- Asıl veriler: tarayıcınızın **IndexedDB** veritabanında
-  (`odeme_merkezi_db`), yani bu bilgisayarda, Windows kullanıcınıza özel.
-  İnternet gerektirmez, uygulama kapanıp açılınca kaybolmaz.
-- Ayarlar: LocalStorage.
-- **Verilerinizi korumak için:** tarayıcı "geçmiş/site verisi temizleme"
-  işlemleri IndexedDB'yi silebilir — bu yüzden düzenli JSON yedeği alın
-  (uygulama hatırlatır) ve `exports/backups` klasörünü USB'ye kopyalayın.
-- Uygulama dosyaları güncellense bile veriler silinmez (şema sürümü korunur).
-- Kart numarası, CVV, internet bankacılığı şifresi **asla istenmez ve
-  saklanmaz**; formda tam kart numarası benzeri girişler uyarılır.
+Her kayıtta: **Ödeme Yap / Kısmi Ödeme**, tarih + yöntem + açıklama, dekont ekleme, geçmiş, düzenleme/iptal (onay ister).
 
-## 6. Yedek Alma / Geri Yükleme
+---
 
-**Yedekleme** (Yedekleme ve Ayarlar sayfası):
-- ⬇ **JSON**: tüm veriler tek dosyada → `odeme-merkezi-yedek_TARİH.json`
-  (bunu `backups\` klasörüne saklayın; 7 günde bir hatırlatma gelir).
-- ⬇ **CSV**: kayıtlar veya ödeme geçmişi (Excel'de açılır, Türkçe uyumlu).
-- Sunucu modunda `exports\otomatik-yedek.json` arka planda hep güncel tutulur.
+## 5. Hatırlatma Sistemi
 
-**Geri yükleme:** dosyayı seçin → uygulama dosyayı doğrular (başlık, yapı, id
-tutarlılığı; bozuk dosya **reddedilir ve mevcut verinize dokunulmaz**) → onay
-sorar → mevcut verilerinizin yedeği `geri-yukleme-oncesi_*.json` olarak
-otomatik indirilir → veri değiştirilir. Aynı id'li kayıtlar birleştirilir;
-içe aktarma kayıtları **çoğaltmaz**.
+Varsayılan: 7/3/1 gün önce + ödeme günü + gecikme (1/3 gün). Kayıt bazında veya global değiştirilebilir. Ödenen kayıtlar için hatırlatma üretilmez. Tüm bildirimler **Bildirimler** sayfasında arşivlenir.
 
-## 7. Takvimi Google Takvim'e Aktarma (yeni)
+**Tarayıcı kapalıyken bildirim:** Windows Görev Zamanlayıcı (`start.bat → [4]`) ile her oturum açılışında/sabah 09:00 `gunluk-hatirlatim.py` çalışır → Windows bildirim balonu.
 
-**Ödeme Takvimi** sayfasındaki **📅 Google Takvim** butonu (veya **Ayarlar →
-Google Takvim**) ile:
+---
 
-1. Açılan pencerede aralığı (30/60/90 gün / 12 ay) ve türleri seçin
-   (💳 kart ekstreleri, 🧾 fatura, 🏛️ vergi, 🔄 rutin). Sadece **borçlu**
-   kayıtlar eklenir; 0 TL ve ödenmiş kayıtlar girmez.
-2. **⬇ .ics Dosyasını Oluştur** → dosya bu bilgisayarda üretilir (internet
-   sadece Google'a yüklerken gerekir).
-3. **calendar.google.com → Diğer takvimler → ＋ → İçe aktarma** ile dosyayı
-   seçin, hedef takvim olarak "Ödeme Merkezi" adlı yeni bir takvim seçin
-   (renk verince takviminiz renkli görünür).
-4. Her etkinlikte ödeme türü, kurum/banka, kalan tutar, (kart ise) asgari
-   ödeme ve dönem bilgisi yazar. İsterseniz **7/3/1 gün önce + ödeme günü**
-   hatırlatıcıları etkinliğe gömülür; Android'de bildirim olarak gelir.
+## 6. Veri Saklama ve Yedek
 
-> Verileriniz değiştiğinde (yeni kayıt/ödeme) dosyayı yeniden üretip aynı
-> takvime tekrar içe aktarın: etkinlik kimlikleri (UID) sabit olduğu için
-> Google Takvim **yinelenen oluşturmaz, mevcutları günceller.**
+| Konum | İçerik |
+|-------|--------|
+| **IndexedDB** (`odeme_merkezi_db`) | Asıl veriler (tarayıcıya özel, kalıcı) |
+| **LocalStorage** | Ayarlar, oturum, şifre hash'i |
+| **exports/backups/** | Manuel/otomatik JSON yedekler |
+| **exports/otomatik-yedek.json** | Sunucu modunda anlık ayna yedek |
 
-## 8. Flash Bellek / Başka Bilgisayar (taşınabilirlik)
+**Korunma:** Tarayıcı "site verisi temizle" IndexedDB siler — **düzenli JSON yedeği alın** (uygulama hatırlatır), `backups/` klasörünü USB'ye kopyalayın.
 
-Uygulama zaten tek klasörde yaşar; veriler ise **tarayıcının IndexedDB
-alanında**, yani bilgisayara bağlıdır. Flash bellekle güvenli taşıma şöyle:
+### Yedek Alma / Geri Yükleme
+- **JSON:** Tüm veriler tek dosyada (`Yedekleme ve Ayarlar → ⬇ JSON`)
+- **CSV:** Kayıtlar/ödeme geçmişi (Excel uyumlu)
+- **Geri yükleme:** Dosya doğrulanır → onay → mevcut veri yedeklenip değiştirilir (ID bazlı birleştirme, çoğaltma yok)
 
-**Yanınıza alırken (kendi PC):**
-1. `start.bat → [2]` (sunucu modu) ile açın — bu modda:
-   - Her değişiklik `exports\otomatik-yedek.json` dosyasına anlık yazılır.
-   - **Günde bir kez** `backups\odeme-merkezi-yedek_TARİH.json` otomatik
-     oluşur (boş veri asla yedeklenmez — eski iyi yedekler korunur).
-2. **Ayarlar → 💾 Yedeği proje backups klasörüne yaz** ile son hâli elle de
-   yazdırabilirsiniz.
-3. Proje klasörünün tamamını (`ODEME_MERKEZI`) flash belleğe kopyalayın.
+---
 
-**Başka PC'de:** flash'taki `ODEME_MERKEZI\start.bat → [2]` çalıştırın.
-O bilgisayarın veritabanı boşsa uygulama açılışta
-**"klasördeki en son geçerli yedek geri yüklensin mi?"** diye sorar; Onay
-deyin — tüm kayıtlar gelir (boş/bozuk dosyalar otomatik atlanır, en yeni
-*geçerli* yedek seçilir). `file://` modunda açarsanız, Ayarlar'daki geri
-yükleme ekranından yedek dosyasını kendiniz seçebilirsiniz.
+## 7. Google Takvim Entegrasyonu
+
+**Ödeme Takvimi → 📅 Google Takvim** butonu:
+1. Aralık/tür seç (30/60/90 gün / 12 ay) → **⬇ .ics Oluştur**
+2. `calendar.google.com → Diğer takvimler → İçe aktarma` → "Ödeme Merkezi" takvimi
+3. Her etkinlikte: tür, kurum, kalan tutar, asgari ödeme, dönem. Hatırlatıcılar (7/3/1 gün + gün) gömülür.
+4. Veri değişince .ics yeniden üretilip aynı takvime aktarılır → **UID sabit = güncelleme, yinelenme yok**.
+
+---
+
+## 8. Taşınabilirlik (Flash Bellek / Başka Bilgisayar)
+
+**Kendi PC:** `start.bat → [2]` (sunucu modu) → `exports/otomatik-yedek.json` anlık + günde 1 `backups/` yedeği → Klasörü flash'a kopyala.
+
+**Başka PC:** Flash'taki `start.bat → [2]` → Boş veritabanıysa "klasördeki yedek geri yüklensin mi?" sorar → Onay → Tüm kayıtlar gelir.
+
+> **Online (GitHub Pages/Vercel):** Veriler **her cihazda ayrı** IndexedDB'de saklanır. Senkronizasyon yok — yedek alıp yeni cihazda yükleyin.
+
+---
 
 ## 9. Diğer Özellikler
 
-- **Ödeme Takvimi**: Günlük / Haftalık / Aylık / Yıllık. Türlere göre renkler,
-  duruma göre işaretler; güne tıkla → o günün listesi; ödemeye tıkla → detay.
-- **Bütçe**: aylık bütçe + kategori limitleri; %80'de "aşılıyor", %100'de
-  "aşıldı" uyarısı. İlk 30/60/90 günün beklenen yükü **tahmini** olarak açıkça
-  etiketlenir.
-- **Raporlar**: aylık/yıllık geçişli; kategori halka grafiği, kart bazında
-  borçlar, ödenen/ödenmeyen/gecikmiş toplamları, gelecek 6 ay tahmini.
-- **Arama ve filtreler**: ad, kurum, banka, kategori, tarih aralığı, durum
-  (üstteki global arama Enter ile çalışır).
-- Koyu/açık tema, Türkçe arayüz, mobil uyumlu düzen, kuruş hassasiyetli
-  hesaplar (₺ biçimi: 1.250,50).
+- **Ödeme Takvimi:** Günlük/Haftalık/Aylık/Yıllık, renkli türler, duruma göre işaretler
+- **Bütçe:** Aylık + kategori limitleri, %80/%100 uyarı, 30/60/90 gün tahmini yük
+- **Raporlar:** Aylık/yıllık, kategori halka grafiği, kart bazlı borçlar, 6 ay tahmin
+- **Arama:** Global (Enter) + filtreler (ad, kurum, banka, kategori, tarih, durum)
+- **Tema:** Koyu/Açık, mobil uyumlu, kuruş hassasiyetli (₺ biçimi: 1.250,50)
+
+---
 
 ## 10. Testler
 
-`start.bat → [3]` ya da proje klasöründe:
-```
+```bash
 node tests/run-tests.js   # 24 işlev testi (tarih, kuruş, dönem, yedek, hatırlatma…)
-node tests/dom-test.js    # 18 DOM entegrasyon testi (gerçek arayüz akışları)
+node tests/dom-test.js    # 18 DOM entegrasyon testi
 ```
-Güncel sonuç: **24/24 + 18/18 GEÇTİ** (ayrıntı: `TEST_REPORT.md`).
+Sonuç: **24/24 + 18/18 GEÇTİ** (detay: `TEST_REPORT.md`)
+
+---
 
 ## 11. Klasör Yapısı
 
@@ -185,29 +160,58 @@ ODEME_MERKEZI/
 ├─ start.bat             Başlatıcı menü
 ├─ README.md             Bu dosya
 ├─ TEST_REPORT.md        Test sonuç raporu
+├─ .gitignore            config.js, Bilgi.txt gizli
 ├─ assets/
 │  ├─ css/style.css      Tema ve tasarım
-│  ├─ js/                Çekirdek modüller + views/ alt görünümleri
+│  ├─ js/
+│  │  ├─ config.js       🔒 GİZLİ - şifre hash'i (gitignore)
+│  │  ├─ config.example.js  Şablon (public)
+│  │  ├─ utils.js        Tarih, para, yardımcı fonksiyonlar
+│  │  ├─ db.js           IndexedDB katmanı
+│  │  ├─ ui.js           Navigasyon, modal, form, sihirbaz
+│  │  ├─ logic.js        İş mantığı, dönemler, istatistikler
+│  │  ├─ notify.js       Hatırlatma motoru
+│  │  ├─ pay-dialog.js   Ödeme diyaloğu
+│  │  ├─ backup.js       Yedek alma/yükleme
+│  │  ├─ gcal.js         Google Takvim .ics üretimi
+│  │  ├─ app.js          Başlatma, auth kontrolü
+│  │  └─ views/          login, dashboard, cards, bills, taxes, routines, calendar, history, budget, notifications, settings
 │  └─ icons/app.svg      Uygulama simgesi
-├─ libraries/            (Harici kütüphane yok — grafik motoru yerleşiktir)
-├─ database/             Açıklama (veriler tarayıcının IndexedDB alanında)
-├─ backups/              JSON yedeklerinizin duracağı klasör
+├─ backups/              JSON yedekleriniz (yerel)
 ├─ exports/              Dışa aktarmalar + otomatik-yedek.json
-├─ documents/            Büyük belgeleriniz için önerilen klasör
+├─ documents/            Belgeleriniz için önerilen klasör
 ├─ helper/               Yerel sunucu + Windows hatırlatma görevi
-└─ tests/                Node testleri (jsdom bağımlılığı tests/ içindedir)
+└─ tests/                Node testleri
 ```
+
+---
 
 ## 12. Sık Sorulanlar
 
-**Uygulamayı başka bilgisayara taşırsam verilerim gelir mi?** Program evet,
-veri hayır: eski bilgisayardan JSON yedeği alıp yeni bilgisayarda geri yükleyin.
+**Başka bilgisayara taşırsam veriler gelir mi?**  
+Hayır — eski bilgisayardan JSON yedeği alıp yenisinde geri yükleyin.
 
-**Tarayıcı geçmişi temizlenirse ne olur?** Site verisi temizlenirse IndexedDB
-silinebilir. Yedekten dakikalar içinde dönebilirsiniz — yedek alışkanlığı şarttır.
+**Tarayıcı geçmişi temizlenirse?**  
+Site verisi temizlenirse IndexedDB silinebilir. Yedekten dakikalar içinde dönebilirsiniz.
 
-**Neden sunucu modu öneriliyor?** Otomatik ayna yedekleme + daha güvenilir
-bildirim izni + dosya indirme/okuma davranışının tarayıcılar arasında
-birebir aynı olması için.
+**Online (GitHub Pages/Vercel) kullanırsam veriler senkronize olur mu?**  
+Hayır — her cihazda **ayrı** IndexedDB. Yedek alıp yeni cihazda yükleyin.
+
+**Neden yerel sunucu öneriliyor?**  
+Otomatik ayna yedekleme + güvenilir bildirim izni + dosya davranışı tarayıcılar arasında birebir aynı.
+
+**Şifremi unuttum / değiştirmek istiyorum:**  
+Tarayıcı konsolunda `hashPassword('YeniŞifre')` → çıktıyı `assets/js/config.js` → `adminPasswordHash` yazın → sayfayı yenileyin.
+
+---
+
+## 13. Lisans ve Güvenlik
+
+- **Kod:** MIT Lisansı — serbest kullanım/dağıtım
+- **Veri:** Sizin bilgisayarınızda, sizin kontrolünüzde
+- **Şifre:** Hash olarak `config.js` (yerel) — **asla repo/export/yedekte düz metin yok**
+- **Harici bağlantı:** Yok (CDN, API, analytics, tracking yok)
+
+---
 
 İyi kullanmalar. 🎯
