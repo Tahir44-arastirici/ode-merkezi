@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ödeme Merkezi — Kişisel Finans ve Hatırlatma Sistemi</title>
+  <meta name="description" content="Yerel, çevrimdışı kişisel ödeme, fatura, vergi ve finansal hatırlatma merkezi.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/app.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ============ SOL MENÜ ============ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <h1>💰 Ödeme Merkezi</h1>
+        <small>Kişisel Finans &amp; Hatırlatma</small>
+      </div>
+      <nav class="nav" id="main-nav">
+        <button data-view="dashboard"><span class="ico">📊</span>Genel Bakış</button>
+        <button data-view="cards"><span class="ico">💳</span>Kredi Kartlarım</button>
+        <button data-view="bills"><span class="ico">🧾</span>Faturalarım</button>
+        <button data-view="taxes"><span class="ico">🏛️</span>Vergi ve Resmi</button>
+        <button data-view="routines"><span class="ico">🔄</span>Rutin Ödemeler</button>
+        <button data-view="calendar"><span class="ico">📅</span>Ödeme Takvimi</button>
+        <button data-view="history"><span class="ico">🧷</span>Ödeme Geçmişi</button>
+        <button data-view="budget"><span class="ico">📈</span>Bütçe ve Raporlar</button>
+        <button data-view="notifications"><span class="ico">🔔</span>Bildirimler<span class="nav-badge" id="nav-badge" style="display:none">0</span></button>
+        <button data-view="settings"><span class="ico">⚙️</span>Yedekleme ve Ayarlar</button>
+      </nav>
+      <div class="side-foot">
+        <div id="db-status">Veritabanı: yükleniyor…</div>
+        <div id="backup-status"></div>
+      </div>
+    </aside>
+
+    <!-- ============ ANA ALAN ============ -->
+    <div class="main">
+      <header class="topbar">
+        <button class="hamburger" id="hamburger" title="Menü">☰</button>
+        <span class="today" id="topbar-date">—</span>
+        <span class="spacer"></span>
+        <input id="global-search" type="search" placeholder="🔍 Tüm kayıtlarda ara…"
+               style="width:230px;padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)">
+        <button class="btn primary" id="btn-new-payment">＋ Yeni Ödeme Ekle</button>
+        <button class="icon-btn" id="btn-bell" title="Bildirimler">🔔<span class="dot" id="bell-dot" style="display:none">0</span></button>
+        <button class="icon-btn" id="theme-toggle" title="Tema değiştir">☀️</button>
+      </header>
+
+      <main class="content">
+        <section class="view" id="view-dashboard"></section>
+        <section class="view" id="view-cards"></section>
+        <section class="view" id="view-bills"></section>
+        <section class="view" id="view-taxes"></section>
+        <section class="view" id="view-routines"></section>
+        <section class="view" id="view-calendar"></section>
+        <section class="view" id="view-history"></section>
+        <section class="view" id="view-budget"></section>
+        <section class="view" id="view-notifications"></section>
+        <section class="view" id="view-settings"></section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop"></div>
+  <div class="toast-area" id="toast-area"></div>
+
+  <!-- Çekirdek -->
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/db.js"></script>
+  <script src="assets/js/logic.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/notify.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <!-- Ortak diyaloglar ve görünümler -->
+  <script src="assets/js/pay-dialog.js"></script>
+  <script src="assets/js/backup.js"></script>
+  <script src="assets/js/gcal.js"></script>
+  <script src="assets/js/views/dashboard.js"></script>
+  <script src="assets/js/views/cards.js"></script>
+  <script src="assets/js/views/records-view.js"></script>
+  <script src="assets/js/views/calendar.js"></script>
+  <script src="assets/js/views/history.js"></script>
+  <script src="assets/js/views/budget.js"></script>
+  <script src="assets/js/views/notifications.js"></script>
+  <script src="assets/js/views/settings.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
