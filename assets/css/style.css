@@ -350,3 +350,245 @@ fieldset.fset legend { font-size: 13px; color: var(--text-dim); padding: 0 6px; 
   .main { margin-left: 0; }
   body { background: #fff; color: #000; }
 }
+
+/* =========================================================
+ * GİRİŞ SAYFASI STİLLERİ
+ * ========================================================= */
+
+.login-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: var(--bg);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: var(--shadow);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.login-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.login-header h1 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.login-subtitle {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.login-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  background: var(--panel2);
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.login-tab {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.login-tab:hover {
+  color: var(--text);
+}
+
+.login-tab.active {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.login-error {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  margin-bottom: 20px;
+  text-align: center;
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+.login-form .field {
+  margin-bottom: 18px;
+}
+
+.login-form .field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.login-form .field input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  font-family: var(--font);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-form .field input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.2);
+}
+
+.login-form .field input::placeholder {
+  color: var(--text-dim);
+}
+
+.login-form .field input:invalid:not(:placeholder-shown) {
+  border-color: var(--danger);
+}
+
+.checkbox-field {
+  margin-bottom: 24px !important;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 400 !important;
+  color: var(--text-dim) !important;
+  font-size: 14px !important;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 18px !important;
+  height: 18px !important;
+  accent-color: var(--accent);
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 14px 20px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  border-radius: 10px !important;
+  margin-top: 4px;
+}
+
+.login-footer {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.login-footer p {
+  margin: 0;
+  font-size: 12.5px;
+}
+
+/* =========================================================
+ * KİMLİK DOĞRULAMA DURUMU STİLLERİ
+ * ========================================================= */
+
+body:not(.authenticated) .sidebar {
+  display: none !important;
+}
+
+body:not(.authenticated) .main {
+  display: none !important;
+}
+
+/* Login view her zaman görünür olmalı (authenticated olmasa bile) */
+body:not(.authenticated) #view-login {
+  display: flex !important;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+body:not(.authenticated) #topbar-date,
+body:not(.authenticated) #global-search,
+body:not(.authenticated) #btn-new-payment,
+body:not(.authenticated) #btn-bell,
+body:not(.authenticated) #theme-toggle,
+body:not(.authenticated) #btn-logout {
+  display: none !important;
+}
+
+/* Authenticated durumda body class'ı ile göster */
+body.authenticated .sidebar,
+body.authenticated .main {
+  display: flex !important;
+}
+
+body.authenticated #topbar-date,
+body.authenticated #global-search,
+body.authenticated #btn-new-payment,
+body.authenticated #btn-bell,
+body.authenticated #theme-toggle,
+body.authenticated #btn-logout {
+  display: inline-block !important;
+}
+
+body.authenticated #btn-logout {
+  display: inline-flex !important;
+}
+
+/* Login view authenticated durumda gizli */
+body.authenticated #view-login {
+  display: none !important;
+}
+
+/* View active state for authenticated views */
+.view.active {
+  display: block;
+}
+
+.view:not(.active) {
+  display: none;
+}

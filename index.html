@@ -9,6 +9,9 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <!-- Login view (shown first, outside app container) -->
+  <section class="view" id="view-login"></section>
+
   <div class="app">
 
     <!-- ============ SOL MENÜ ============ -->
@@ -46,6 +49,7 @@
         <button class="btn primary" id="btn-new-payment">＋ Yeni Ödeme Ekle</button>
         <button class="icon-btn" id="btn-bell" title="Bildirimler">🔔<span class="dot" id="bell-dot" style="display:none">0</span></button>
         <button class="icon-btn" id="theme-toggle" title="Tema değiştir">☀️</button>
+        <button class="icon-btn" id="btn-logout" title="Çıkış Yap" style="margin-left:8px">🚪</button>
       </header>
 
       <main class="content">
@@ -73,10 +77,13 @@
   <script src="assets/js/charts.js"></script>
   <script src="assets/js/notify.js"></script>
   <script src="assets/js/ui.js"></script>
+  <!-- Config (gizli - .gitignore ile hariç tutulur) -->
+  <script src="assets/js/config.js"></script>
   <!-- Ortak diyaloglar ve görünümler -->
   <script src="assets/js/pay-dialog.js"></script>
   <script src="assets/js/backup.js"></script>
   <script src="assets/js/gcal.js"></script>
+  <script src="assets/js/views/login.js"></script>
   <script src="assets/js/views/dashboard.js"></script>
   <script src="assets/js/views/cards.js"></script>
   <script src="assets/js/views/records-view.js"></script>

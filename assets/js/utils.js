@@ -272,6 +272,39 @@ OM.events = {
   }
 };
 
+/* ---------- Base64 encoding (fallback) ---------- */
+OM.base64Encode = function (str) {
+  // Simple base64 encoding without btoa
+  var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  var result = '';
+  var i = 0;
+  var c1, c2, c3;
+  str = unescape(encodeURIComponent(str)); // UTF-8 to bytes
+  while (i < str.length) {
+    c1 = str.charCodeAt(i++) & 0xff;
+    if (i === str.length) {
+      result += chars.charAt(c1 >> 2);
+      result += chars.charAt((c1 & 0x3) << 4);
+      result += '==';
+      break;
+    }
+    c2 = str.charCodeAt(i++);
+    if (i === str.length) {
+      result += chars.charAt(c1 >> 2);
+      result += chars.charAt(((c1 & 0x3) << 4) | ((c2 & 0xf0) >> 4));
+      result += chars.charAt((c2 & 0xf) << 2);
+      result += '=';
+      break;
+    }
+    c3 = str.charCodeAt(i++);
+    result += chars.charAt(c1 >> 2);
+    result += chars.charAt(((c1 & 0x3) << 4) | ((c2 & 0xf0) >> 4));
+    result += chars.charAt(((c2 & 0xf) << 2) | ((c3 & 0xc0) >> 6));
+    result += chars.charAt(c3 & 0x3f);
+  }
+  return result;
+};
+
 /* ---------- DOM yardımcısı ---------- */
 OM.el = function (tag, attrs, html) {
   var e = document.createElement(tag);

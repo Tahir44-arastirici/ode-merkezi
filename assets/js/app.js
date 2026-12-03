@@ -39,6 +39,40 @@
     document.getElementById('theme-toggle').onclick = OM.ui.toggleTheme;
     document.getElementById('btn-new-payment').onclick = function () { OM.newPaymentDialog(); };
     document.getElementById('btn-bell').onclick = function () { OM.ui.go('notifications'); };
+    
+    // Çıkış butonu
+    var logoutBtn = document.getElementById('btn-logout');
+    if (logoutBtn) {
+      logoutBtn.onclick = function () { OM.auth.logout(); };
+    }
+
+    // App UI gizleme/gösterme fonksiyonları
+    window.showAppUI = function () {
+      document.body.classList.add('authenticated');
+      document.getElementById('sidebar').style.display = 'flex';
+      document.querySelector('.main').style.display = 'flex';
+      document.getElementById('topbar-date').style.display = '';
+      document.getElementById('global-search').style.display = '';
+      document.getElementById('btn-new-payment').style.display = '';
+      document.getElementById('btn-bell').style.display = '';
+      document.getElementById('theme-toggle').style.display = '';
+      document.getElementById('btn-logout').style.display = '';
+    };
+
+    window.hideAppUI = function () {
+      document.body.classList.remove('authenticated');
+      document.getElementById('sidebar').style.display = 'none';
+      document.querySelector('.main').style.display = 'none';
+      document.getElementById('topbar-date').style.display = 'none';
+      document.getElementById('global-search').style.display = 'none';
+      document.getElementById('btn-new-payment').style.display = 'none';
+      document.getElementById('btn-bell').style.display = 'none';
+      document.getElementById('theme-toggle').style.display = 'none';
+      document.getElementById('btn-logout').style.display = 'none';
+    };
+
+    // Başlangıçta UI'yi gizle
+    window.hideAppUI();
 
     // Global arama
     var gs = document.getElementById('global-search');
@@ -48,7 +82,6 @@
         setTimeout(function () {
           var inp = document.querySelector('#view-history input[type=search]');
           if (inp) {
-            // history görünümünün kendi durum değişkenine yazmak için input olayı tetikle
             inp.value = gs.value;
             inp.dispatchEvent(new Event('input'));
           }
@@ -74,6 +107,25 @@
       if (OM.ui.getCurrent() === 'notifications') OM.ui.refresh();
     });
 
+    // Kimlik doğrulama kontrolü
+    OM.auth.init().then(function (user) {
+      if (user) {
+        // Kullanıcı giriş yapmış, uygulamayı başlat
+        startApp();
+      } else {
+        // Giriş sayfasını göster
+        OM.ui.go('login');
+      }
+    }).catch(function (e) {
+      console.error('Auth hatası:', e);
+      OM.ui.go('login');
+    });
+  }
+  
+  function startApp() {
+    // UI'yi göster
+    window.showAppUI();
+    
     // Veritabanını aç
     OM.db.init().then(function (driver) {
       setDbStatus();

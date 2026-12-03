@@ -2,3 +2,10 @@
 tests/node_modules/
 .env
 *.log
+# Gizli config dosyası (şifre hash'i içerir)
+assets/js/config.js
+# Hassas bilgi dosyaları
+Bilgi.txt
+*.txt
+!README.md
+!TEST_REPORT.md
